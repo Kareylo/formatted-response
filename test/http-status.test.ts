@@ -32,7 +32,10 @@ describe('HTTP status codes', () => {
   describe('#status method', () => {
     it('treats data as data below 400', () => {
       expect(R.status(201, 'USER', { id: 1 })).toEqual({
-        status: 201, message: 'USER.CREATED', type: 'success', data: { id: 1 }
+        status: 201,
+        message: 'USER.CREATED',
+        type: 'success',
+        data: { id: 1 }
       })
       expect(R.status(302, 'MOVED')).toEqual({ status: 302, message: 'MOVED.FOUND', type: 'success' })
       expect(R.status(100, 'GO')).toEqual({ status: 100, message: 'GO.CONTINUE', type: 'success' })
@@ -43,7 +46,10 @@ describe('HTTP status codes', () => {
       expect(R.status(409, 'USER', err)).toEqual({ status: 409, message: 'USER.CONFLICT', type: 'error' })
       const D = new FormattedResponse({ debug: true, promise: false })
       expect(D.status(500, 'USER', err)).toEqual({
-        status: 500, message: 'USER.INTERNAL_SERVER_ERROR', type: 'error', error: 'boom'
+        status: 500,
+        message: 'USER.INTERNAL_SERVER_ERROR',
+        type: 'error',
+        error: 'boom'
       })
     })
 

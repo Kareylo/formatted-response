@@ -37,7 +37,7 @@ export interface FormattedResponseConfig {
 export type DeepPartial<T>
   = T extends readonly unknown[] ? T
     : T extends object ? { [K in keyof T]?: DeepPartial<T[K]> }
-      : T
+    : T
 
 /**
  * Constructor input. `promise` is split out of the deep-partial config so it is
@@ -70,8 +70,8 @@ export interface TypedResponse extends BaseResponse {
 export type DataPart<D>
   = [D] extends [null | undefined | false | 0 | ''] ? unknown
     : D extends { data: unknown } ? D
-      : D extends { error: unknown } ? D
-        : { data: D }
+    : D extends { error: unknown } ? D
+    : { data: D }
 
 export interface ErrorResponse extends TypedResponse {
   /** present only when `config.debug` is true and the error has a `message` */
@@ -99,9 +99,9 @@ export type { FormattedResponse as FormattedResponseInstance } from './formatted
 import type { FormattedResponse as FormattedResponseClass } from './formatted-response.js'
 
 export interface FormattedResponseConstructor {
-  new<P extends boolean = true> (config?: FormattedResponseOptions<P> | null): FormattedResponseClass<P>
+  new<P extends boolean = true>(config?: FormattedResponseOptions<P> | null): FormattedResponseClass<P>
   /** @deprecated Calling without `new` is supported for v1 compatibility. Prefer `new`. */
-  <P extends boolean = true> (config?: FormattedResponseOptions<P> | null): FormattedResponseClass<P>
+  <P extends boolean = true>(config?: FormattedResponseOptions<P> | null): FormattedResponseClass<P>
   readonly prototype: FormattedResponseClass<boolean>
   readonly defaults: Readonly<FormattedResponseConfig>
   /** Status codes by registry name: `FormattedResponse.HttpStatus.CREATED === 201`. */
