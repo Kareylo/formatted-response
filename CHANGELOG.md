@@ -18,7 +18,7 @@ See [Migration from 2.x](README.md#migration-from-2x).
 
 ### Changed
 
-- CI no longer tests on Node 20. Build target is `node22`.
+- CI tests on Node 22, 24 and 26, and no longer on Node 20. Build target is `node22`.
 
 ## [2.1.0] - 2026-10-05
 
