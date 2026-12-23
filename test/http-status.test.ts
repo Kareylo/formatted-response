@@ -105,7 +105,9 @@ describe('HTTP status codes', () => {
       ['serviceUnavailable', 503, '.SERVICE_UNAVAILABLE']
     ] as const)('%s() returns %i with a parsed error', (method, status, suffix) => {
       const err = Object.assign(new Error('boom'), { errors: ['e'] })
-      expect(R[method]('X', err)).toEqual({ status, message: `X${suffix}`, type: 'error', data: { errors: ['e'] } })
+      const exposed = new FormattedResponse({ promise: false, exposeErrors: true })
+      expect(exposed[method]('X', err)).toEqual({ status, message: `X${suffix}`, type: 'error', data: { errors: ['e'] } })
+      expect(R[method]('X', err)).toEqual({ status, message: `X${suffix}`, type: 'error' })
     })
 
     it('honours the promise override', async () => {
